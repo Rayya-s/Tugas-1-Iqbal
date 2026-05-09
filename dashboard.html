@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — SITTA Executive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Playfair Display", "serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #050505; }
+    .nav-glass {
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .card-luxury {
+      background: linear-gradient(145deg, #0d0d0d, #070707);
+      border: 1px solid rgba(251, 191, 36, 0.05);
+      transition: all 0.3s ease;
+    }
+    .card-luxury:hover {
+      border-color: rgba(251, 191, 36, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-300 font-sans antialiased">
+
+  <header class="sticky top-0 z-50 nav-glass">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="dashboard.html" class="group flex items-center gap-2">
+        <span class="text-xl font-display italic text-white tracking-widest">SI<span class="text-amber-500">TTA.</span></span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-[10px] uppercase tracking-[0.2em] font-semibold">
+        <li><a href="stok.html" class="hover:text-amber-400 transition-colors">Inventory</a></li>
+        <li><a href="tracking.html" class="hover:text-amber-400 transition-colors">Logistics</a></li>
+        <li class="relative">
+          <button id="nav-laporan-toggle" class="flex items-center gap-1 hover:text-amber-400 transition-colors">
+            Reports <span class="text-[8px]">▼</span>
+          </button>
+          <div id="nav-laporan-menu" class="absolute left-0 mt-4 hidden w-64 rounded-2xl border border-white/5 bg-zinc-900 py-3 shadow-2xl backdrop-blur-xl">
+            <a href="#" id="nav-btn-monitoring" class="block px-6 py-3 text-[10px] text-slate-400 hover:bg-white/5 hover:text-amber-400 transition">Monitoring DO Progress</a>
+            <a href="#" id="nav-btn-rekap" class="block px-6 py-3 text-[10px] text-slate-400 hover:bg-white/5 hover:text-amber-400 transition">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li>
+          <button id="nav-btn-histori" class="hover:text-amber-400 transition-colors">History</button>
+        </li>
+      </ul>
+
+      <button onclick="SITTA.logout()" class="text-[10px] font-bold uppercase tracking-widest border border-white/10 px-5 py-2 rounded-full hover:bg-white hover:text-black transition-all">
+        Sign Out
+      </button>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-16 space-y-12">
+    <section class="space-y-4">
+      <div class="flex items-center gap-4">
+        <div class="h-[1px] w-8 bg-amber-500/50"></div>
+        <span class="text-[10px] uppercase tracking-[0.4em] text-amber-500">Executive Overview</span>
+      </div>
+      <h1 class="text-5xl font-display text-white italic tracking-tight leading-tight">Control Center.</h1>
+      <p id="text-salam" class="text-xl text-slate-400 font-light">Mempersiapkan data sesi...</p>
+    </section>
+
+    <section class="card-luxury rounded-[2.5rem] p-10 shadow-2xl relative overflow-hidden">
+      <div class="absolute top-0 right-0 p-8">
+        <svg class="w-12 h-12 text-white/5" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      
+      <div class="max-w-2xl">
+        <h2 class="text-xl font-semibold text-white mb-2">Lacak Distribusi Materi</h2>
+        <p class="text-sm text-slate-500 mb-8 font-light">Masukkan nomor Delivery Order untuk memantau status pengiriman akademik.</p>
+        
+        <form id="form-cari-do" class="flex flex-col sm:flex-row gap-4">
+          <input id="input-nomor-do" type="text" placeholder="Contoh: 2023001234"
+            class="flex-1 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm text-white outline-none focus:border-amber-500/50 transition-all">
+          <button type="submit" class="bg-amber-500 text-black px-10 py-4 rounded-2xl text-[11px] font-bold uppercase tracking-widest hover:bg-amber-400 transition-all shadow-lg shadow-amber-900/10">
+            Cari Data
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="dash-monitoring-backdrop" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 backdrop-blur-md p-6">
+    <div class="bg-zinc-900 border border-white/10 w-full max-w-lg p-10 rounded-[2.5rem] shadow-2xl relative">
+      <button id="dash-monitoring-close" class="absolute right-8 top-8 text-slate-500 hover:text-white">✕</button>
+      <h3 class="text-2xl font-display italic text-white mb-4">Monitoring DO</h3>
+      <p class="text-sm text-slate-400 leading-relaxed font-light mb-6">Peta distribusi real-time bahan ajar antar wilayah UPBJJ.</p>
+      <div class="h-1 w-20 bg-amber-500/30 rounded-full"></div>
+    </div>
+  </div>
+
+  <div id="dash-rekap-backdrop" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 backdrop-blur-md p-6">
+    <div class="bg-zinc-900 border border-white/10 w-full max-w-lg p-10 rounded-[2.5rem] shadow-2xl relative">
+      <button id="dash-rekap-close" class="absolute right-8 top-8 text-slate-500 hover:text-white">✕</button>
+      <h3 class="text-2xl font-display italic text-white mb-4">Rekap Bahan Ajar</h3>
+      <p class="text-sm text-slate-400 leading-relaxed font-light">Ringkasan agregasi stok seluruh wilayah Universitas Terbuka.</p>
+    </div>
+  </div>
+
+  <div id="dash-histori-backdrop" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 backdrop-blur-md p-6">
+    <div class="bg-zinc-900 border border-white/10 w-full max-w-lg p-10 rounded-[2.5rem] shadow-2xl relative">
+      <button id="dash-histori-close" class="absolute right-8 top-8 text-slate-500 hover:text-white">✕</button>
+      <h3 class="text-2xl font-display italic text-white mb-4">Histori Transaksi</h3>
+      <p class="text-sm text-slate-400 leading-relaxed font-light">Rekaman aktivitas keluar-masuk stok materi kuliah.</p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

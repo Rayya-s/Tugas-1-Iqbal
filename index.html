@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SITTA — Universitas Terbuka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+            display: ["Playfair Display", "serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #050505; }
+    .luxury-card {
+      background: linear-gradient(145deg, #0f0f0f, #050505);
+      border: 1px solid rgba(251, 191, 36, 0.1); /* Soft Gold border */
+    }
+    .input-elegant {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .input-elegant:focus {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.02);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.05);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-slate-200 font-sans flex items-center justify-center antialiased">
+  
+  <main class="w-full max-w-[420px] px-8 py-12">
+    <header class="text-center mb-12 space-y-4">
+      <div class="flex justify-center mb-6">
+         <div class="h-[1px] w-12 bg-amber-500/40 self-center"></div>
+         <span class="mx-4 text-[10px] tracking-[0.5em] uppercase text-amber-500 font-medium">Universitas Terbuka</span>
+         <div class="h-[1px] w-12 bg-amber-500/40 self-center"></div>
+      </div>
+      <h1 class="text-4xl font-display text-white tracking-tight italic">Selamat Datang</h1>
+      <p class="text-sm text-slate-500 font-light tracking-wide">Silakan masuk ke portal manajemen SITTA</p>
+    </header>
+
+    <section class="luxury-card rounded-[2rem] p-10 shadow-2xl relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/5 blur-[80px] rounded-full"></div>
+
+      <form id="form-login" class="space-y-7" novalidate>
+        <div class="space-y-2">
+          <label class="text-[10px] uppercase tracking-[0.2em] text-slate-400 ml-1 font-semibold">Alamat Email</label>
+          <input id="input-email" name="email" type="email" placeholder="contoh@ut.ac.id" required
+            class="input-elegant w-full rounded-2xl py-4 px-6 text-sm text-white outline-none">
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center px-1">
+            <label class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold">Kata Sandi</label>
+            <button id="btn-lupa-password" type="button" class="text-[10px] uppercase tracking-wider text-amber-500/80 hover:text-amber-400 transition">
+              Lupa?
+            </button>
+          </div>
+          <input id="input-password" name="password" type="password" placeholder="••••••••" required
+            class="input-elegant w-full rounded-2xl py-4 px-6 text-sm text-white outline-none">
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-2xl bg-amber-500 py-4 text-[11px] font-bold uppercase tracking-[0.3em] text-black transition-all hover:bg-amber-400 hover:tracking-[0.4em] active:scale-95 shadow-lg shadow-amber-900/20">
+          Masuk Sekarang
+        </button>
+      </form>
+      <div class="mt-8 pt-6 border-t border-white/5 text-center">
+    <p class="text-[10px] tracking-[0.3em] uppercase text-slate-600 mb-1">Di Buat Olehy</p>
+    <p class="text-[12px] font-display italic text-amber-500 tracking-widest">
+        Iqbal Fadillah — 053532435
+    </p>
+      </div>
+      <footer class="mt-10 pt-8 border-t border-white/5 text-center">
+        <p class="text-xs text-slate-500 font-light">Belum memiliki akses? 
+          <button id="btn-daftar" type="button" class="text-amber-500 font-medium hover:underline underline-offset-4 ml-1">Daftar</button>
+        </p>
+      </footer>
+    </section>
+
+    <p class="mt-12 text-center text-[9px] uppercase tracking-[0.4em] text-slate-600">SITTA Executive System • 2026</p>
+  </main>
+
+  <div id="login-lupa-password-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-6">
+    <div class="bg-zinc-900 border border-white/10 w-full max-w-sm p-8 rounded-[2rem] text-center shadow-2xl">
+      <h3 class="text-white font-display italic text-xl mb-4">Pemulihan Akun</h3>
+      <p class="text-sm text-slate-400 mb-8 font-light leading-relaxed">Hubungi administrator pusat untuk reset akses keamanan Anda.</p>
+      <button id="login-lupa-password-close" class="text-xs uppercase tracking-widest text-amber-500 font-bold">Tutup</button>
+    </div>
+  </div>
+
+  <div id="login-daftar-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-6">
+    <div class="bg-zinc-900 border border-white/10 w-full max-w-sm p-8 rounded-[2rem] text-center shadow-2xl">
+      <h3 class="text-white font-display italic text-xl mb-4">Akses Baru</h3>
+      <p class="text-sm text-slate-400 mb-8 font-light leading-relaxed">Pendaftaran hanya tersedia bagi personel resmi Universitas Terbuka.</p>
+      <button id="login-daftar-close" class="text-xs uppercase tracking-widest text-amber-500 font-bold">Tutup</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

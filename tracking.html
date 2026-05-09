@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Logistics — SITTA Executive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Playfair Display", "serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #050505; }
+    .nav-glass {
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .tracking-card {
+      background: linear-gradient(145deg, #0d0d0d, #070707);
+      border: 1px solid rgba(251, 191, 36, 0.05);
+    }
+    /* Animasi fade in untuk hasil pencarian */
+    .animate-fadeIn {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-300 font-sans antialiased pb-20">
+
+  <header class="sticky top-0 z-50 nav-glass">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="dashboard.html" class="text-xl font-display italic text-white tracking-widest">SI<span class="text-amber-500">TTA.</span></a>
+      
+      <ul class="hidden md:flex items-center gap-8 text-[10px] uppercase tracking-[0.2em] font-semibold">
+        <li><a href="stok.html" class="hover:text-amber-400 transition-colors">Inventory</a></li>
+        <li><a href="tracking.html" class="text-amber-400">Logistics</a></li>
+        <li class="relative">
+          <button id="navt-laporan-toggle" class="flex items-center gap-1 hover:text-amber-400 transition-colors">
+            Reports <span class="text-[8px]">▼</span>
+          </button>
+          <div id="navt-laporan-menu" class="absolute left-0 mt-4 hidden w-64 rounded-2xl border border-white/5 bg-zinc-900 py-3 shadow-2xl backdrop-blur-xl">
+            <a href="#" id="navt-btn-monitoring" class="block px-6 py-3 text-[10px] hover:text-amber-400 transition">Monitoring DO</a>
+            <a href="#" id="navt-btn-rekap" class="block px-6 py-3 text-[10px] hover:text-amber-400 transition">Rekap Bahan Ajar</a>
+          </div>
+        </li>
+        <li><button id="navt-btn-histori" class="hover:text-amber-400 transition-colors">History</button></li>
+      </ul>
+      
+      <button onclick="SITTA.logout()" class="text-[10px] font-bold uppercase tracking-widest border border-white/10 px-5 py-2 rounded-full hover:bg-white hover:text-black transition-all">Sign Out</button>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-6 py-12 space-y-12">
+    
+    <header class="space-y-4">
+      <div class="flex items-center gap-4">
+        <div class="h-[1px] w-8 bg-amber-500/50"></div>
+        <span class="text-[10px] uppercase tracking-[0.4em] text-amber-500">Logistics Tracking</span>
+      </div>
+      <h1 class="text-4xl font-display text-white italic">Lacak Pengiriman</h1>
+      <p class="text-sm text-slate-500 font-light max-w-xl">Pantau status distribusi materi akademik Universitas Terbuka secara real-time melalui nomor Delivery Order.</p>
+    </header>
+
+    <section class="tracking-card rounded-[2.5rem] p-8 shadow-2xl">
+      <form id="form-tracking-cari" class="flex flex-col sm:flex-row gap-4">
+        <div class="flex-1 space-y-2">
+          <label for="tracking-input-do" class="text-[10px] uppercase tracking-widest text-slate-500 font-bold ml-1">No. DO / Billing</label>
+          <input id="tracking-input-do" name="do_id" autocomplete="off" placeholder="Ex: 2023001234"
+            class="w-full rounded-2xl border border-white/5 bg-slate-950 px-6 py-4 text-sm text-white focus:border-amber-500/50 outline-none transition-all">
+        </div>
+        <div class="sm:pt-6">
+          <button type="submit" class="w-full sm:w-auto bg-amber-500 text-black px-10 py-4 rounded-2xl text-[11px] font-bold uppercase tracking-widest hover:bg-amber-400 transition-all shadow-lg shadow-amber-900/10">
+            Lacak Paket
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="tracking-kosong" class="rounded-[2.5rem] border border-dashed border-white/10 bg-white/[0.01] p-12 text-center">
+      <p class="text-sm text-slate-500 font-light italic">Silakan masukkan nomor Delivery Order untuk menginisiasi pelacakan logistik.</p>
+    </section>
+
+    <div id="tracking-hasil" class="space-y-8 animate-fadeIn" aria-live="polite">
+      </div>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
